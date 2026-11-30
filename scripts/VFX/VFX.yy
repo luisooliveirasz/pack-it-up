@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"VFX",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"VFX",
+  "parent":{
+    "name":"Scripts",
+    "path":"folders/Scripts.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

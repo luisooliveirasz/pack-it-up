@@ -1,0 +1,21 @@
+enum FACING
+{
+	LEFT = -1,
+	RIGHT = 1
+}
+
+enum PLAYER_STATE
+{
+	BOUNCE,
+	SPAWN,
+	FREE,
+	DEAD,
+	FINAL,
+	NUMBER
+}
+
+enum WINDOW_MODE
+{
+	WINDOW,
+	FULL
+}

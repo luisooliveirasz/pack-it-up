@@ -1,0 +1,26 @@
+{
+  "$GMSound":"v2",
+  "%Name":"sfx_character_spawn_A",
+  "audioGroupId":{
+    "name":"audiogroup_default",
+    "path":"audiogroups/audiogroup_default",
+  },
+  "bitDepth":1,
+  "channelFormat":0,
+  "compression":0,
+  "compressionQuality":4,
+  "conversionMode":0,
+  "duration":1.133333,
+  "exportDir":"",
+  "name":"sfx_character_spawn_A",
+  "parent":{
+    "name":"02",
+    "path":"folders/Sounds/Sounds/02.yy",
+  },
+  "preload":false,
+  "resourceType":"GMSound",
+  "resourceVersion":"2.0",
+  "sampleRate":44100,
+  "soundFile":"sfx_character_spawn_A.wav",
+  "volume":1.0,
+}

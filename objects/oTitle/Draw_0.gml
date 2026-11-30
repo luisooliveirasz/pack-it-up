@@ -1,0 +1,1 @@
+draw_sprite_ext(sprite_index, image_index, x, y + (global.titleAnim ? yDistance + (!newOffset ? 56.5 : 0) : 0), xScale, yScale, angle + bonusAngle, c_white, 1);

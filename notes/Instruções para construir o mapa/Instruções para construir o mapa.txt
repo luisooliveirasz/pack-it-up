@@ -1,0 +1,2 @@
+fixar o id do ponto de checkpoint na fotocopiadora
+fixar o id da fotocopiadora no fog zone

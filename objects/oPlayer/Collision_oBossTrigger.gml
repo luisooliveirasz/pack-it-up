@@ -1,0 +1,1 @@
+stateMachine.SetState(PLAYER_STATE.FINAL);

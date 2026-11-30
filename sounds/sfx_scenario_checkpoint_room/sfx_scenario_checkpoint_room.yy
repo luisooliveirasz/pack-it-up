@@ -1,0 +1,26 @@
+{
+  "$GMSound":"v2",
+  "%Name":"sfx_scenario_checkpoint_room",
+  "audioGroupId":{
+    "name":"audiogroup_default",
+    "path":"audiogroups/audiogroup_default",
+  },
+  "bitDepth":1,
+  "channelFormat":0,
+  "compression":0,
+  "compressionQuality":4,
+  "conversionMode":0,
+  "duration":1.6,
+  "exportDir":"",
+  "name":"sfx_scenario_checkpoint_room",
+  "parent":{
+    "name":"02",
+    "path":"folders/Sounds/Sounds/02.yy",
+  },
+  "preload":false,
+  "resourceType":"GMSound",
+  "resourceVersion":"2.0",
+  "sampleRate":44100,
+  "soundFile":"sfx_scenario_checkpoint_room.wav",
+  "volume":1.0,
+}

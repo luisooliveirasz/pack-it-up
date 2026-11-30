@@ -1,0 +1,1 @@
+draw_sprite(sPlatform, image_index, x, y);

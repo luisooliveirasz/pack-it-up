@@ -1,0 +1,41 @@
+function GameRestart()
+{
+	global.gamePaused = false;
+	global.speedrunTimerPaused = false;
+	global.speedrunTimerFrames = 0;
+	global.speedrunTimerSeconds = 0;
+	global.speedrunTimerMinutes = 0;
+	global.speedrunTimerFrames = 0;
+	global.speedrunTimerSeconds = 0;
+	global.speedrunTimerMinutes = 0;
+	global.restarted = false;
+
+	global.speedrunTimerAlpha = 0.0;
+	global.speedrunTimerXScale = 1.0;
+	global.speedrunTimerYScale = 1.0;
+	global.speedrunTimerVisible = false;
+
+	global.playerCheckpointX = -1;
+	global.playerCheckpointY = -1;
+	
+	global.deaths = 0;
+	oGame.papersCollected = array_create(0);
+
+	global.checkPoints = {};
+	global.papersCollected = 0;
+	global.initialCutsceneFinished = false;
+	global.speedrunTimerPaused = false;
+	
+	global.titleAnim = false;
+	
+	audio_sound_gain(mGameplay, global.gameData.audio.master * global.gameData.audio.music, 0);
+}
+
+function GameFreeze(_frames)
+{
+	var t = current_time + ((_frames / 60) * 1000);
+	while (current_time <= t)
+	{
+		// Idle loop
+	}
+}
