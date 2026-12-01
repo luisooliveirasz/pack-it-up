@@ -1,5 +1,3 @@
-alarm[0] = 1;
-
 musicIntensity = 1;
 started = false;
 
