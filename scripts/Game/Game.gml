@@ -4,7 +4,8 @@ function RunReset()
 	global.run =
 	{
 		paperCount: 0,
-		collectedPaperIds: array_create(0)
+		collectedPaperIds: array_create(0),
+		deaths: 0
 	};
 }
 
@@ -25,7 +26,7 @@ function GameRestart()
 	global.playerCheckpointX = -1;
 	global.playerCheckpointY = -1;
 	
-	global.deaths = 0;
+	global.run.deaths = 0;
 	global.run.collectedPaperIds = array_create(0);
 
 	global.checkPoints = {};

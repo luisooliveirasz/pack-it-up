@@ -520,7 +520,7 @@ Die = function(_by)
 	sprite_index = sprite.death;
 	collidable = false;
 	dead = true;
-	++global.deaths;
+	++global.run.deaths;
 	stateMachine.SetState(PLAYER_STATE.DEAD);
 	deadDirection = sign(x - _by.x);
 	xSpeed = deadDirection * 6;

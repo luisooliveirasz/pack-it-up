@@ -82,7 +82,7 @@ if (flag4)
 	{
 		RoomTransition(rMenu, 480);
 		global.record = oHUD.GetSpeedrunTimer();
-		global.deathsrecord = global.deaths;
+		global.deathsrecord = global.run.deaths;
 		global.papersrecord = global.run.paperCount;
 		GameRestart();
 	}

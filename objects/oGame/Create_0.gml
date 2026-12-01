@@ -23,7 +23,6 @@ global.checkpointPapersCollectedArray = array_create(0);
 global.speedrunTimerAlpha = 0.0;
 global.restarted = false;
 global.titleAnim = true;
-global.deaths = 0;
 global.speedrunTimerXScale = 1.0;
 global.speedrunTimerYScale = 1.0;
 global.speedrunTimerVisible = false;

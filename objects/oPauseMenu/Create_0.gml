@@ -73,7 +73,7 @@ MenuAddElement(menu, 0, "Restart", MENU_ELEMENT_TYPE.BUTTON, function()
 		global.playerCheckpointY = 8176;
 		global.run.paperCount = 0;
 		global.run.collectedPaperIds = array_create(0);
-		global.deaths = 0;
+		global.run.deaths = 0;
 		global.restarted = true;
 		oHUD.SpeedrunTimerReset();
 		instance_destroy();
