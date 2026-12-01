@@ -35,7 +35,7 @@ global.checkPoints = {};
 
 global.initialCutsceneFinished = false;
 
-global.papersCollected = 0;
+RunReset();
 
 global.gameFont = font_add_sprite_ext(sFont, " ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789$￠€£¥¤+-*/÷=%‰\"'#@&_(),.;:¿?¡!\|{}<>[]§¶µ`^~©®™", true, 1);
 
@@ -96,5 +96,3 @@ RemoveMusicLowPass = function()
 	audio_sound_set_track_position(gameplayMusic, position);
 	audio_sound_gain(gameplayMusic, global.gameData.audio.master * global.gameData.audio.music, 0);
 }
-
-papersCollected = array_create(0);

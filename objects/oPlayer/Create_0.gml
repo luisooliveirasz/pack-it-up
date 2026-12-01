@@ -549,5 +549,5 @@ Die = function(_by)
 
 CollectPaper = function()
 {
-	++global.papersCollected;
+	++global.run.paperCount;
 }

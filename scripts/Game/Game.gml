@@ -1,3 +1,13 @@
+/// Recria os dados de uma partida com os valores iniciais.
+function RunReset()
+{
+	global.run =
+	{
+		paperCount: 0,
+		collectedPaperIds: array_create(0)
+	};
+}
+
 function GameRestart()
 {
 	global.gamePaused = false;
@@ -16,10 +26,10 @@ function GameRestart()
 	global.playerCheckpointY = -1;
 	
 	global.deaths = 0;
-	oGame.papersCollected = array_create(0);
+	global.run.collectedPaperIds = array_create(0);
 
 	global.checkPoints = {};
-	global.papersCollected = 0;
+	global.run.paperCount = 0;
 	global.initialCutsceneFinished = false;
 	
 	global.titleAnim = false;
