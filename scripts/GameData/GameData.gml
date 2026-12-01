@@ -48,3 +48,9 @@ function GameSetFullscreen(_fullscreen)
 	global.gameData.graphics.fullscreen = _fullscreen;
 	window_set_fullscreen(_fullscreen);
 }
+
+function GameToggleFullscreen()
+{
+	// Inverte o estado real da janela, que também pode mudar por Alt+Enter
+	GameSetFullscreen(!window_get_fullscreen());
+}
