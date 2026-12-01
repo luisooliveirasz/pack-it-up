@@ -84,6 +84,7 @@
   "resources":[
     {"id":{"name":"acPauseMenu","path":"animcurves/acPauseMenu/acPauseMenu.yy",},},
     {"id":{"name":"acTitle","path":"animcurves/acTitle/acTitle.yy",},},
+    {"id":{"name":"Dependências ocultas","path":"notes/Dependências ocultas/Dependências ocultas.yy",},},
     {"id":{"name":"fDialog","path":"fonts/fDialog/fDialog.yy",},},
     {"id":{"name":"fMenu","path":"fonts/fMenu/fMenu.yy",},},
     {"id":{"name":"Instruções para construir o mapa","path":"notes/Instruções para construir o mapa/Instruções para construir o mapa.yy",},},

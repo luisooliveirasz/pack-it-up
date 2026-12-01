@@ -1,0 +1,60 @@
+DEPENDÊNCIAS OCULTAS
+Regras que o jogo precisa e que não aparecem no código à primeira vista.
+Atualize esta nota quando uma delas mudar.
+
+
+1. MENSAGENS NOS SPRITES (Broadcast Message)
+
+Alguns frames de sprites enviam mensagens que o código escuta no evento Broadcast Message.
+Ao trocar uma arte, recrie a mensagem no momento equivalente da nova animação.
+A mensagem chega a todos os objetos que têm esse evento.
+
+sDoor, frames 20 e 44: "sound1" e "sound2"
+  Sons da porta (oDoor).
+
+sDoor, frame 71: "sound3"
+  Som, tremor de tela, oPlayer.setup = true (libera o jogador) e começo da música do jogo (oDoor).
+
+sPlayerSpawn, frame 8: "spawnGO"
+  Cria o oGO ("GO") se global.initialCutsceneFinished for falso e despausa o cronômetro (oPlayer).
+
+sPlayerRun, frames 2 e 6: "footstep"
+  Som de passo e poeira, só no estado FREE, sem pausa e sem oPauseMenu (oPlayer).
+
+vfx_spawnGO, frames 1 e 9: "squish"
+  Efeito de esticar do oGO (xScale e yScale = 1.2).
+
+b, frame 4: "blah"
+  Som do chefe (sfx_box_getup).
+
+d, frame 1: "shake"
+  ScreenShake(5, 10) e som sfx_boss_point.
+
+d, perto do frame 3: "flaag"
+  oBoss.flag3 = true (avança a sequência do chefe).
+
+
+2. SALA E POSIÇÕES FIXAS
+
+- A câmera usa duas instâncias fixas da sala (oCamera, Create):
+  inst_1FB1FF22 é a gameplayZone e inst_6ADE7FC8 é a saveZone.
+  Se forem apagadas ou recriadas, o ID no código precisa ser atualizado.
+- O Restart do menu de pausa usa a posição inicial fixa (480, 8176) (oPauseMenu, Create).
+  Se o ponto inicial mudar, atualize esses valores.
+- A cena final usa a instância point11 como destino (oPlayer, Create).
+
+
+3. PROPRIEDADES OBRIGATÓRIAS NA SALA
+
+- Todo oCheckpoint precisa da propriedade "point" preenchida (o Create usa point.x e point.y).
+- Todo oFogZone precisa da propriedade "checkpoint" preenchida
+  (o Alarm 0 usa checkpoint.stringId).
+
+
+4. COMPORTAMENTOS LIGADOS DE FORMA INDIRETA
+
+- O menu escolhe o som de foco comparando o texto do botão com "Start" e "Back" (script Menu).
+  Renomear ou traduzir esses textos muda o som.
+- O oPlatform liga e desliga a colisão trocando o sprite_index entre -1 e sPlatform (oPlatform, Step).
+- No estado FINAL, o oPlayer altera o volume do próprio asset mGameplay a cada frame.
+  O reinício do jogo restaura o volume (script Game).
