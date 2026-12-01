@@ -7,7 +7,6 @@ if (started)
 {
 	if (musicIntensity <= 0)
 	{
-		show_debug_message("thameuszin")
 		instance_destroy();
 	}
 	musicIntensity = Approach(musicIntensity, 0, 0.05);
