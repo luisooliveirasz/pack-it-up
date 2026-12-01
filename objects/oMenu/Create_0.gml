@@ -44,9 +44,13 @@ MenuAddElement(menu, 1, "Audio", MENU_ELEMENT_TYPE.BUTTON, function()
 });
 if (!IS_ON_WEB)
 {
-	MenuAddElement(menu, 1, "Fullscreen", MENU_ELEMENT_TYPE.TOGGLE, function(_value)
+	var fullscreenToggle = MenuAddElement(menu, 1, "Fullscreen", MENU_ELEMENT_TYPE.TOGGLE, function(_value)
 	{
 		GameSetFullscreen(_value)
+	}, window_get_fullscreen());
+	MenuElementSetValueReader(fullscreenToggle, function()
+	{
+		return window_get_fullscreen();
 	});
 }
 MenuAddElement(menu, 1, "Back", MENU_ELEMENT_TYPE.BUTTON, function()

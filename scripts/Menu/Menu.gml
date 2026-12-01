@@ -303,7 +303,9 @@ function Menu() constructor
 			type = _type;
 			Callback = _callback;
 			value = _value;
-			
+			// Opcional: função que lê o valor atual de um estado que pode mudar fora do menu
+			ReadValue = undefined;
+
 			if (_type == MENU_ELEMENT_TYPE.LIST)
 			{
 				list = _list;
@@ -368,6 +370,10 @@ function Menu() constructor
 			
 			static Update = function()
 			{
+				if (!is_undefined(ReadValue))
+				{
+					value = ReadValue();
+				}
 				JuiceScaleUpdate();
 				with (inputScale)
 				{
@@ -702,6 +708,12 @@ function MenuAddElement(_menu, _pageIndex, _label, _type, _callback, _value = un
 		}
 		CalculateElementBbox(_pageIndex, element);
 	}
+	return element;
+}
+
+function MenuElementSetValueReader(_element, _readValue)
+{
+	_element.ReadValue = _readValue;
 }
 
 function MenuUpdate(_menu)
