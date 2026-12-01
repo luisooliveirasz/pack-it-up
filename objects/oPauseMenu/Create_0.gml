@@ -18,6 +18,7 @@ acCurve = acPauseMenu;
 acCurveChannel = animcurve_get_channel(acCurve, "y");
 
 unpaused = false;
+restarting = false;
 pauseBackground = -1;
 
 // Hard stuff
@@ -56,15 +57,23 @@ MenuAddElement(menu, 0, "Continue", MENU_ELEMENT_TYPE.BUTTON, function()
 });
 MenuAddElement(menu, 0, "Restart", MENU_ELEMENT_TYPE.BUTTON, function()
 {
+	// Evita uma segunda transição quando Enter e clique chegam no mesmo frame
+	if (restarting)
+	{
+		return;
+	}
+	restarting = true;
+
 	var transition = RoomTransition(rLevel);
-	global.checkPoints = {};
-	global.playerCheckpointX = 480;
-	global.playerCheckpointY = 8176;
-	global.papersCollected = 0;
-	oGame.papersCollected = array_create(0);
-	global.deaths = 0;
+	// Os dados só são zerados quando a tela já está coberta
 	transition.OnTransition = function()
 	{
+		global.checkPoints = {};
+		global.playerCheckpointX = 480;
+		global.playerCheckpointY = 8176;
+		global.papersCollected = 0;
+		oGame.papersCollected = array_create(0);
+		global.deaths = 0;
 		global.restarted = true;
 		oHUD.SpeedrunTimerReset();
 		instance_destroy();

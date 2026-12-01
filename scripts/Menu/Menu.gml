@@ -721,6 +721,18 @@ function MenuUpdate(_menu)
 	_menu.Update();
 }
 
+// Avança as animações da página atual sem ler teclado, controle ou mouse
+function MenuUpdateAnimations(_menu)
+{
+	with (_menu)
+	{
+		array_foreach(pages[pageIndex].elements, function(_value)
+		{
+			_value.Update();
+		});
+	}
+}
+
 function MenuDraw(_menu)
 {
 	_menu.Draw();

@@ -1,10 +1,18 @@
 if (!unpaused)
 {
-	MenuUpdate(menu);
+	// Durante o Restart o menu continua animando, mas não lê comandos
+	if (restarting)
+	{
+		MenuUpdateAnimations(menu);
+	}
+	else
+	{
+		MenuUpdate(menu);
+	}
 
 	alpha = Approach(alpha, 1, 0.1);
-	
-	if (input_check_pressed("pause"))
+
+	if (!restarting && input_check_pressed("pause"))
 	{
 		Unpause();
 	}
