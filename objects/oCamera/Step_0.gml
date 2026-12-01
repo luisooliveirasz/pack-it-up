@@ -20,12 +20,19 @@ if (instance_exists(target))
 				}
 			}
 		}
-		other.zone = newZone;
+		// Fora de todas as zonas, a câmera mantém a última zona válida
+		if (instance_exists(newZone))
+		{
+			other.zone = newZone;
+		}
 	}
 	
 	if (target.stateMachine.state == PLAYER_STATE.FREE || target.stateMachine.state == PLAYER_STATE.SPAWN)
 	{
-		xTo = (zone.bbox_left + zone.bbox_right) * 0.5;
+		if (instance_exists(zone))
+		{
+			xTo = (zone.bbox_left + zone.bbox_right) * 0.5;
+		}
 		yTo = target.y - 50;
 	}
 }
