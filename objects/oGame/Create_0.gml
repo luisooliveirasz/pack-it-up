@@ -30,14 +30,25 @@ var lpEffect = audio_effect_create(AudioEffectType.LPF2);
 lpEffect.cutoff = 750;
 lowPassBus.effects[0] = lpEffect;
 
-introLength = 6.076;
-loopLength = 66.84;
+// Música da fase atual. Fica guardada aqui porque o oGame é persistente e o
+// oLevelController deixa de existir na troca de sala.
+gameplayMusicAsset = -1;
+gameplayMusicLoopStart = 0;
 gameplayMusic = -1;
 
 StartGameplayMusic = function()
 {
-	gameplayMusic = audio_play_sound(mGameplay, true, 100);
-	audio_sound_loop_start(gameplayMusic, introLength);
+	if (!instance_exists(oLevelController))
+	{
+		show_debug_message("Aviso: sala sem oLevelController; música da fase não iniciada.");
+		return;
+	}
+
+	gameplayMusicAsset = oLevelController.music;
+	gameplayMusicLoopStart = oLevelController.musicLoopStart;
+
+	gameplayMusic = audio_play_sound(gameplayMusicAsset, true, 100);
+	audio_sound_loop_start(gameplayMusic, gameplayMusicLoopStart);
 	audio_sound_loop_end(gameplayMusic, audio_sound_length(gameplayMusic));
 	audio_sound_loop(gameplayMusic, true);
 	audio_sound_gain(gameplayMusic, global.gameData.audio.master * global.gameData.audio.music, 0);
@@ -45,6 +56,11 @@ StartGameplayMusic = function()
 
 ApplyMusicLowPass = function()
 {
+	if (gameplayMusicAsset == -1)
+	{
+		return;
+	}
+
 	var position = audio_sound_get_track_position(gameplayMusic);
 
 	if (audio_is_playing(gameplayMusic))
@@ -52,8 +68,8 @@ ApplyMusicLowPass = function()
 		audio_stop_sound(gameplayMusic);
 	}
 
-	gameplayMusic = audio_play_sound_on(oGame.lowPassEmitter, mGameplay, true, 100);
-	audio_sound_loop_start(gameplayMusic, introLength);
+	gameplayMusic = audio_play_sound_on(oGame.lowPassEmitter, gameplayMusicAsset, true, 100);
+	audio_sound_loop_start(gameplayMusic, gameplayMusicLoopStart);
 	audio_sound_loop_end(gameplayMusic, audio_sound_length(gameplayMusic));
 	audio_sound_loop(gameplayMusic, true);
 	audio_sound_set_track_position(gameplayMusic, position);
@@ -62,6 +78,11 @@ ApplyMusicLowPass = function()
 
 RemoveMusicLowPass = function()
 {
+	if (gameplayMusicAsset == -1)
+	{
+		return;
+	}
+
 	var position = audio_sound_get_track_position(gameplayMusic);
 
 	if (audio_is_playing(gameplayMusic))
@@ -69,8 +90,8 @@ RemoveMusicLowPass = function()
 		audio_stop_sound(gameplayMusic);
 	}
 
-	gameplayMusic = audio_play_sound(mGameplay, true, 100);
-	audio_sound_loop_start(gameplayMusic, introLength);
+	gameplayMusic = audio_play_sound(gameplayMusicAsset, true, 100);
+	audio_sound_loop_start(gameplayMusic, gameplayMusicLoopStart);
 	audio_sound_loop_end(gameplayMusic, audio_sound_length(gameplayMusic));
 	audio_sound_loop(gameplayMusic, true);
 	audio_sound_set_track_position(gameplayMusic, position);

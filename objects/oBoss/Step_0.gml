@@ -80,7 +80,7 @@ if (flag4)
 {
 	if (timertimer <= 0 && !instance_exists(oTransition))
 	{
-		RoomTransition(rMenu, 480);
+		RoomTransition(oLevelController.nextRoom, 480);
 		global.record = oHUD.GetSpeedrunTimer();
 		global.deathsrecord = global.run.deaths;
 		global.papersrecord = global.run.paperCount;

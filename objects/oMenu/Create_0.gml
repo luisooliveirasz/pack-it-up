@@ -30,7 +30,7 @@ MenuAddElement(menu, 0, "Start", MENU_ELEMENT_TYPE.BUTTON, function()
 	{
 		return;
 	}
-	RoomTransition(rLevel);
+	RoomTransition(FIRST_LEVEL);
 	started = true;
 	menuControl = false;
 });

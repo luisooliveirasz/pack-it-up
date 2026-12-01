@@ -198,10 +198,10 @@ stateMachine.AddState(PLAYER_STATE.FINAL,
 function()
 {
 	volume = max(volume - 0.05, 0);
-	audio_sound_gain(mGameplay, volume * global.gameData.audio.master * global.gameData.audio.music, 0)
+	audio_sound_gain(oGame.gameplayMusicAsset, volume * global.gameData.audio.master * global.gameData.audio.music, 0)
 	if (volume == 0)
 	{
-		audio_stop_sound(mGameplay);
+		audio_stop_sound(oGame.gameplayMusicAsset);
 	}
 	if (point11.x - x <= runSpeed)
 	{

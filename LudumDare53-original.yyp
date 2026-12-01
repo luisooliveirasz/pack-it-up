@@ -103,6 +103,7 @@
     {"id":{"name":"oGO","path":"objects/oGO/oGO.yy",},},
     {"id":{"name":"oHUD","path":"objects/oHUD/oHUD.yy",},},
     {"id":{"name":"oIntroductionText","path":"objects/oIntroductionText/oIntroductionText.yy",},},
+    {"id":{"name":"oLevelController","path":"objects/oLevelController/oLevelController.yy",},},
     {"id":{"name":"oMenu","path":"objects/oMenu/oMenu.yy",},},
     {"id":{"name":"oMenuPaper","path":"objects/oMenuPaper/oMenuPaper.yy",},},
     {"id":{"name":"oMenuPaper2","path":"objects/oMenuPaper2/oMenuPaper2.yy",},},

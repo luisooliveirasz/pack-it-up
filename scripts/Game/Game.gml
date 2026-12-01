@@ -26,7 +26,7 @@ function GameRestart()
 	
 	global.titleAnim = false;
 	
-	audio_sound_gain(mGameplay, global.gameData.audio.master * global.gameData.audio.music, 0);
+	audio_sound_gain(oGame.gameplayMusicAsset, global.gameData.audio.master * global.gameData.audio.music, 0);
 }
 
 function GameFreeze(_frames)

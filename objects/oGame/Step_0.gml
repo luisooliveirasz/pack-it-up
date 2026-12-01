@@ -16,7 +16,7 @@
 //	}
 //}
 
-if (room == rLevel && !instance_exists(oTransition) && global.initialCutsceneFinished && !instance_exists(oPauseMenu))
+if (instance_exists(oLevelController) && !instance_exists(oTransition) && global.initialCutsceneFinished && !instance_exists(oPauseMenu))
 {
 	// Game pause
 	if (input_check_pressed("pause"))

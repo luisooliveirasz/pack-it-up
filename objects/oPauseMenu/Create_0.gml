@@ -64,7 +64,7 @@ MenuAddElement(menu, 0, "Restart", MENU_ELEMENT_TYPE.BUTTON, function()
 	}
 	restarting = true;
 
-	var transition = RoomTransition(rLevel);
+	var transition = RoomTransition(room);
 	// Os dados só são zerados quando a tela já está coberta
 	transition.OnTransition = function()
 	{
