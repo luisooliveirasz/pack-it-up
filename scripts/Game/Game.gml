@@ -19,9 +19,6 @@ function GameRestart()
 {
 	global.gamePaused = false;
 	global.speedrunTimerPaused = false;
-	global.run.timerFrames = 0;
-	global.run.timerSeconds = 0;
-	global.run.timerMinutes = 0;
 	global.restarted = false;
 
 	global.speedrunTimerAlpha = 0.0;
@@ -29,14 +26,7 @@ function GameRestart()
 	global.speedrunTimerYScale = 1.0;
 	global.speedrunTimerVisible = false;
 
-	global.run.checkpointX = -1;
-	global.run.checkpointY = -1;
-	
-	global.run.deaths = 0;
-	global.run.collectedPaperIds = array_create(0);
-
-	global.run.activatedCheckpoints = {};
-	global.run.paperCount = 0;
+	RunReset();
 	global.initialCutsceneFinished = false;
 	
 	global.titleAnim = false;
