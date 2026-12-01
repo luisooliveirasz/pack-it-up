@@ -21,11 +21,6 @@ function GameRestart()
 	global.speedrunTimerPaused = false;
 	global.restarted = false;
 
-	global.speedrunTimerAlpha = 0.0;
-	global.speedrunTimerXScale = 1.0;
-	global.speedrunTimerYScale = 1.0;
-	global.speedrunTimerVisible = false;
-
 	RunReset();
 	global.initialCutsceneFinished = false;
 	

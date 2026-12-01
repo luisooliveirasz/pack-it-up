@@ -10,19 +10,8 @@ room_goto(ROOM_START);
 
 global.gamePaused = false;
 global.speedrunTimerPaused = true;
-global.checkpointSpeedrunTimerFrames = 0;
-global.checkpointSpeedrunTimerSeconds = 0;
-global.checkpointSpeedrunTimerMinutes = 0;
-global.checkpointDeaths = 0;
-global.checkpointPapersCollected = 0;
-global.checkpointPapersCollectedArray = array_create(0);
-
-global.speedrunTimerAlpha = 0.0;
 global.restarted = false;
 global.titleAnim = true;
-global.speedrunTimerXScale = 1.0;
-global.speedrunTimerYScale = 1.0;
-global.speedrunTimerVisible = false;
 
 global.initialCutsceneFinished = false;
 
