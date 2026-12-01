@@ -2,13 +2,13 @@ saved = false;
 
 stringId = string(id);
 
-if (!variable_struct_exists(global.checkPoints, stringId))
+if (!variable_struct_exists(global.run.activatedCheckpoints, stringId))
 {
-	global.checkPoints[$ stringId] = false;
+	global.run.activatedCheckpoints[$ stringId] = false;
 }
 else
 {
-	if (global.checkPoints[$ stringId])
+	if (global.run.activatedCheckpoints[$ stringId])
 	{
 		saved = true;
 	}
@@ -23,7 +23,7 @@ waveValue = 0;
 
 Save = function()
 {
-	if (saved || global.checkPoints[$ string(id)])
+	if (saved || global.run.activatedCheckpoints[$ string(id)])
 	{
 		return;
 	}
@@ -35,9 +35,9 @@ Save = function()
 	yScale = 0.6;
 	flash = 1;
 	
-	global.playerCheckpointX = point.x;
-	global.playerCheckpointY = point.y;
-	global.checkPoints[$ string(id)] = true;
+	global.run.checkpointX = point.x;
+	global.run.checkpointY = point.y;
+	global.run.activatedCheckpoints[$ string(id)] = true;
 	
 	audio_play_sound(sfx_scenario_checkpoint_activate, 0, false);
 }

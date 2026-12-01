@@ -8,7 +8,10 @@ function RunReset()
 		deaths: 0,
 		timerFrames: 0,
 		timerSeconds: 0,
-		timerMinutes: 0
+		timerMinutes: 0,
+		checkpointX: -1,
+		checkpointY: -1,
+		activatedCheckpoints: {}
 	};
 }
 
@@ -26,13 +29,13 @@ function GameRestart()
 	global.speedrunTimerYScale = 1.0;
 	global.speedrunTimerVisible = false;
 
-	global.playerCheckpointX = -1;
-	global.playerCheckpointY = -1;
+	global.run.checkpointX = -1;
+	global.run.checkpointY = -1;
 	
 	global.run.deaths = 0;
 	global.run.collectedPaperIds = array_create(0);
 
-	global.checkPoints = {};
+	global.run.activatedCheckpoints = {};
 	global.run.paperCount = 0;
 	global.initialCutsceneFinished = false;
 	

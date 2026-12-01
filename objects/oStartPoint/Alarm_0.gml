@@ -1,9 +1,9 @@
 if (global.initialCutsceneFinished)
 {
-	global.playerCheckpointX = x;
+	global.run.checkpointX = x;
 }
 else
 {
-	global.playerCheckpointX = x;
+	global.run.checkpointX = x;
 }
-global.playerCheckpointY = y;
+global.run.checkpointY = y;

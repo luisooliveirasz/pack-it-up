@@ -1,10 +1,10 @@
 // Inherit the parent event
 event_inherited();
 
-if (global.initialCutsceneFinished && global.playerCheckpointX != -1)
+if (global.initialCutsceneFinished && global.run.checkpointX != -1)
 {
-	x = global.playerCheckpointX;
-	y = global.playerCheckpointY;
+	x = global.run.checkpointX;
+	y = global.run.checkpointY;
 }
 
 sprite =
@@ -260,8 +260,8 @@ function()
 		{
 			if (instance_exists(oStartPoint))
 			{
-				global.playerCheckpointX = oStartPoint.x;
-				global.playerCheckpointY = oStartPoint.y;
+				global.run.checkpointX = oStartPoint.x;
+				global.run.checkpointY = oStartPoint.y;
 			}
 			return PLAYER_STATE.SPAWN;
 		}

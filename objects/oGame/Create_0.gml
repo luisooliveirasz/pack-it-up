@@ -24,11 +24,6 @@ global.speedrunTimerXScale = 1.0;
 global.speedrunTimerYScale = 1.0;
 global.speedrunTimerVisible = false;
 
-global.playerCheckpointX = -1;
-global.playerCheckpointY = -1;
-
-global.checkPoints = {};
-
 global.initialCutsceneFinished = false;
 
 RunReset();
