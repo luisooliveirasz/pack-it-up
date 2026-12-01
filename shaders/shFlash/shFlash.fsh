@@ -9,7 +9,7 @@ uniform float uIntensity;
 void main()
 {
 	vec4 fragment = texture2D(gm_BaseTexture, v_vTexcoord);
-	vec3 color;
+	vec3 color = fragment.rgb;
 	
 	if (fragment.a > 0.0 && fragment.rgb != vec3(0.0))
 	{
