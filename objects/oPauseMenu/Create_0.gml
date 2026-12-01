@@ -69,8 +69,6 @@ MenuAddElement(menu, 0, "Restart", MENU_ELEMENT_TYPE.BUTTON, function()
 	transition.OnTransition = function()
 	{
 		RunReset();
-		global.run.checkpointX = 480;
-		global.run.checkpointY = 8176;
 		global.restarted = true;
 		instance_destroy();
 		global.gamePaused = false;

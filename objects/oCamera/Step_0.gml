@@ -3,16 +3,16 @@ if (instance_exists(target))
 	with (target)
 	{
 		var newZone = instance_place(x, y, oCameraZone);
-		if (newZone != other.zone && global.initialCutsceneFinished)
+		if (instance_exists(newZone) && newZone != other.zone && global.initialCutsceneFinished)
 		{
-			if (newZone == other.saveZone)
+			if (newZone.muffleMusic)
 			{
 				with (oGame)
 				{
 					ApplyMusicLowPass();
 				}
 			}
-			else if (newZone == other.gameplayZone)
+			else
 			{
 				with (oGame)
 				{
