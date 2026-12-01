@@ -5,9 +5,6 @@ function GameRestart()
 	global.speedrunTimerFrames = 0;
 	global.speedrunTimerSeconds = 0;
 	global.speedrunTimerMinutes = 0;
-	global.speedrunTimerFrames = 0;
-	global.speedrunTimerSeconds = 0;
-	global.speedrunTimerMinutes = 0;
 	global.restarted = false;
 
 	global.speedrunTimerAlpha = 0.0;
@@ -24,7 +21,6 @@ function GameRestart()
 	global.checkPoints = {};
 	global.papersCollected = 0;
 	global.initialCutsceneFinished = false;
-	global.speedrunTimerPaused = false;
 	
 	global.titleAnim = false;
 	
