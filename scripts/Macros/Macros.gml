@@ -1,6 +1,7 @@
 #macro SCALE_CATCHUP_SPEED 0.2
 #macro ROOM_START rMenu
 #macro FIRST_LEVEL rLevel
+#macro LEVEL_RESULT_DURATION 480
 #macro CAMERA_WIDTH camera_get_view_width(view_camera[0])
 #macro CAMERA_HEIGHT camera_get_view_height(view_camera[0])
 #macro DISPLAY_WIDTH 480

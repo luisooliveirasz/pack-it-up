@@ -17,6 +17,3 @@ animate = false;
 
 flag4 = false;
 timertimer = 30;
-drawTimer = 60;
-draw = false;
-alpha = 0;

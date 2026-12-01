@@ -80,20 +80,8 @@ if (flag4)
 {
 	if (timertimer <= 0 && !instance_exists(oTransition))
 	{
-		RoomTransition(oLevelController.nextRoom, 480);
-		global.record = oHUD.GetSpeedrunTimer();
-		global.deathsrecord = global.run.deaths;
-		global.papersrecord = global.run.paperCount;
-		GameRestart();
+		flag4 = false;
+		FlowCompleteLevel();
 	}
 	--timertimer;
-	if (timertimer <= 0)
-	{
-		--drawTimer;
-		if (drawTimer <= 0)
-		{
-			draw = true;
-			alpha = Approach(alpha, 1, 0.05);
-		}
-	}
 }

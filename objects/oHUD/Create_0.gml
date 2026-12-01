@@ -11,10 +11,6 @@ ZerosFill = function(str, num)
 	return str;
 }
 
-global.record = "";
-global.deathsrecord = 0;
-global.papersrecord = 0;
-
 SpeedrunTimerReset = function()
 {
 	global.run.timerFrames = 0;
