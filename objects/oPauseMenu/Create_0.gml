@@ -1,6 +1,6 @@
 with (oGame)
 {
-	event_user(1);
+	ApplyMusicLowPass();
 }
 
 displayWidth = DISPLAY_WIDTH * 2;

@@ -16,6 +16,6 @@ else if (event_data[? "message"] = "sound3")
 	ScreenShake(10, 20);
 	with (oGame)
 	{
-		event_user(0);
+		StartGameplayMusic();
 	}
 }

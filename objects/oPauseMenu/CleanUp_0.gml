@@ -4,5 +4,5 @@ if (pauseBackground != -1)
 }
 with (oGame)
 {
-	event_user(2);
+	RemoveMusicLowPass();
 }

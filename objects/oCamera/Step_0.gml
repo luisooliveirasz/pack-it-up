@@ -9,14 +9,14 @@ if (instance_exists(target))
 			{
 				with (oGame)
 				{
-					event_user(1) // Add lowpass
+					ApplyMusicLowPass();
 				}
 			}
 			else if (newZone == other.gameplayZone)
 			{
 				with (oGame)
 				{
-					event_user(2) // Remove lowpass
+					RemoveMusicLowPass();
 				}
 			}
 		}
