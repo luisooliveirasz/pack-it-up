@@ -16,7 +16,7 @@ if (started)
 if (oTitle.acValue >= 1)
 {
 	alpha = min(alpha + 0.1, 1);
-	if (alpha >= 1)
+	if (alpha >= 1 && !started)
 	{
 		menuControl = true;
 	}

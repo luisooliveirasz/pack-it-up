@@ -25,6 +25,11 @@ MenuSetPagesElementInputX(menu, [0, 96, 100]);
 
 MenuAddElement(menu, 0, "Start", MENU_ELEMENT_TYPE.BUTTON, function()
 {
+	// Evita uma segunda transição quando Enter e clique chegam no mesmo frame
+	if (started)
+	{
+		return;
+	}
 	RoomTransition(rLevel);
 	started = true;
 	menuControl = false;
