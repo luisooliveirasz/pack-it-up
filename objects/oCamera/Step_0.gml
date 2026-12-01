@@ -39,7 +39,10 @@ if (!global.gamePaused && !instance_exists(oPauseMenu))
 var shakeX = random_range(-shakeRemain, shakeRemain);
 var shakeY = random_range(-shakeRemain, shakeRemain);
 		
-shakeRemain = max(0, shakeRemain - ((1.0 / shakeTime) * shakeMagnitude));
+if (shakeTime > 0)
+{
+	shakeRemain = max(0, shakeRemain - ((1.0 / shakeTime) * shakeMagnitude));
+}
 
 x = clamp(x, CAMERA_WIDTH * 0.5, room_width - (CAMERA_WIDTH * 0.5));
 y = clamp(y, CAMERA_HEIGHT * 0.5, room_height - (CAMERA_HEIGHT * 0.5));
