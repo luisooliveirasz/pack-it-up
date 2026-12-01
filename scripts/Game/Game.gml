@@ -5,7 +5,10 @@ function RunReset()
 	{
 		paperCount: 0,
 		collectedPaperIds: array_create(0),
-		deaths: 0
+		deaths: 0,
+		timerFrames: 0,
+		timerSeconds: 0,
+		timerMinutes: 0
 	};
 }
 
@@ -13,9 +16,9 @@ function GameRestart()
 {
 	global.gamePaused = false;
 	global.speedrunTimerPaused = false;
-	global.speedrunTimerFrames = 0;
-	global.speedrunTimerSeconds = 0;
-	global.speedrunTimerMinutes = 0;
+	global.run.timerFrames = 0;
+	global.run.timerSeconds = 0;
+	global.run.timerMinutes = 0;
 	global.restarted = false;
 
 	global.speedrunTimerAlpha = 0.0;

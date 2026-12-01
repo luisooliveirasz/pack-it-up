@@ -17,9 +17,9 @@ global.papersrecord = 0;
 
 SpeedrunTimerReset = function()
 {
-	global.speedrunTimerFrames = 0;
-	global.speedrunTimerSeconds = 0;
-	global.speedrunTimerMinutes = 0;
+	global.run.timerFrames = 0;
+	global.run.timerSeconds = 0;
+	global.run.timerMinutes = 0;
 }
 
 SpeedrunTimerSetScale = function(xscale, yscale)
@@ -33,9 +33,9 @@ SpeedrunTimerSetScale = function(xscale, yscale)
 
 GetSpeedrunTimer = function()
 {
-	var minutes = ZerosFill(global.speedrunTimerMinutes, 2);
-	var seconds = ZerosFill(global.speedrunTimerSeconds, 2);
-	var frames = ZerosFill(global.speedrunTimerFrames, 2);
+	var minutes = ZerosFill(global.run.timerMinutes, 2);
+	var seconds = ZerosFill(global.run.timerSeconds, 2);
+	var frames = ZerosFill(global.run.timerFrames, 2);
 	return minutes + ":" + seconds + ":" + frames;
 }
 

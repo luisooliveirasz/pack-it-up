@@ -2,18 +2,18 @@ if (!global.gamePaused)
 {
 	if (!global.speedrunTimerPaused)
 	{
-		global.speedrunTimerFrames++;
+		global.run.timerFrames++;
 
-		if (global.speedrunTimerFrames >= 60)
+		if (global.run.timerFrames >= 60)
 		{
-			global.speedrunTimerFrames = 0;
-			global.speedrunTimerSeconds++;
+			global.run.timerFrames = 0;
+			global.run.timerSeconds++;
 		}
-	
-		if (global.speedrunTimerSeconds >= 60)
+
+		if (global.run.timerSeconds >= 60)
 		{
-			global.speedrunTimerSeconds = 0;
-			global.speedrunTimerMinutes++;
+			global.run.timerSeconds = 0;
+			global.run.timerMinutes++;
 		}
 	}
 }

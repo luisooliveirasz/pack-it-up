@@ -10,9 +10,6 @@ room_goto(ROOM_START);
 
 global.gamePaused = false;
 global.speedrunTimerPaused = true;
-global.speedrunTimerFrames = 0;
-global.speedrunTimerSeconds = 0;
-global.speedrunTimerMinutes = 0;
 global.checkpointSpeedrunTimerFrames = 0;
 global.checkpointSpeedrunTimerSeconds = 0;
 global.checkpointSpeedrunTimerMinutes = 0;
