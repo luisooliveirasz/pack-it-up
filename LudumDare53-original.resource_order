@@ -86,6 +86,7 @@
     {"name":"pSolid","order":1,"path":"objects/pSolid/pSolid.yy",},
     {"name":"rEnd","order":4,"path":"rooms/rEnd/rEnd.yy",},
     {"name":"rLevel","order":3,"path":"rooms/rLevel/rLevel.yy",},
+    {"name":"rLevel02","order":5,"path":"rooms/rLevel02/rLevel02.yy",},
     {"name":"rMenu","order":1,"path":"rooms/rMenu/rMenu.yy",},
     {"name":"rText","order":2,"path":"rooms/rText/rText.yy",},
     {"name":"__input_binding_get_label","order":2,"path":"scripts/__input_binding_get_label/__input_binding_get_label.yy",},

@@ -84,9 +84,9 @@
   "resources":[
     {"id":{"name":"acPauseMenu","path":"animcurves/acPauseMenu/acPauseMenu.yy",},},
     {"id":{"name":"acTitle","path":"animcurves/acTitle/acTitle.yy",},},
-    {"id":{"name":"Dependências ocultas","path":"notes/Dependências ocultas/Dependências ocultas.yy",},},
     {"id":{"name":"fDialog","path":"fonts/fDialog/fDialog.yy",},},
     {"id":{"name":"fMenu","path":"fonts/fMenu/fMenu.yy",},},
+    {"id":{"name":"Dependências ocultas","path":"notes/Dependências ocultas/Dependências ocultas.yy",},},
     {"id":{"name":"Instruções para construir o mapa","path":"notes/Instruções para construir o mapa/Instruções para construir o mapa.yy",},},
     {"id":{"name":"oBoss","path":"objects/oBoss/oBoss.yy",},},
     {"id":{"name":"oBossTrigger","path":"objects/oBossTrigger/oBossTrigger.yy",},},
@@ -130,6 +130,7 @@
     {"id":{"name":"rEnd","path":"rooms/rEnd/rEnd.yy",},},
     {"id":{"name":"rInit","path":"rooms/rInit/rInit.yy",},},
     {"id":{"name":"rLevel","path":"rooms/rLevel/rLevel.yy",},},
+    {"id":{"name":"rLevel02","path":"rooms/rLevel02/rLevel02.yy",},},
     {"id":{"name":"rMenu","path":"rooms/rMenu/rMenu.yy",},},
     {"id":{"name":"rText","path":"rooms/rText/rText.yy",},},
     {"id":{"name":"__input_binding_get_label","path":"scripts/__input_binding_get_label/__input_binding_get_label.yy",},},
@@ -556,6 +557,7 @@
     {"roomId":{"name":"rText","path":"rooms/rText/rText.yy",},},
     {"roomId":{"name":"rLevel","path":"rooms/rLevel/rLevel.yy",},},
     {"roomId":{"name":"rEnd","path":"rooms/rEnd/rEnd.yy",},},
+    {"roomId":{"name":"rLevel02","path":"rooms/rLevel02/rLevel02.yy",},},
   ],
   "templateType":null,
   "TextureGroups":[
