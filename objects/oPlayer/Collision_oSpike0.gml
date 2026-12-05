@@ -1,4 +1,4 @@
-if (dead)
+if (dead || oGame.debugImmortal)
 {
 	exit;
 }

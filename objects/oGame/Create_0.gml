@@ -97,3 +97,6 @@ RemoveMusicLowPass = function()
 	audio_sound_set_track_position(gameplayMusic, position);
 	audio_sound_gain(gameplayMusic, global.gameData.audio.master * global.gameData.audio.music, 0);
 }
+
+// Debug (só vale ao rodar pela IDE): jogador imortal. Alterna com a tecla I.
+debugImmortal = false;

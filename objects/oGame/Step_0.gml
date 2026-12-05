@@ -29,6 +29,14 @@ if (instance_exists(oLevelController) && !instance_exists(oTransition) && global
 	}
 }
 
+// Debug de imortalidade: só funciona ao rodar o jogo pela IDE
+//   I -> liga/desliga (os espinhos deixam de matar o jogador)
+if (GM_build_type == "run" && keyboard_check_pressed(ord("I")))
+{
+	debugImmortal = !debugImmortal;
+	show_debug_message("Debug: imortalidade " + (debugImmortal ? "ligada" : "desligada"));
+}
+
 // Debug para adiantar o jogador na fase: só funciona ao rodar o jogo pela IDE
 //   T       -> leva o jogador até o cursor do mouse
 //   Page Up -> leva o jogador ao próximo checkpoint acima e o salva
