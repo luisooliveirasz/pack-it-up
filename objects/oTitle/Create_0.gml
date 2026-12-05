@@ -16,4 +16,5 @@ bonusAngle = 0;
 bonusSineValue = 0;
 bonusSineVelocity = 0;
 
-newOffset = false;
+// Depois da entrada, o título gira e escala em torno do centro (antes, em torno da base)
+pivotAtCenter = false;
