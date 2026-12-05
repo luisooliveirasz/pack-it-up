@@ -1,3 +1,8 @@
+if (IsWorldPaused())
+{
+	exit;
+}
+
 if (delay <= 0)
 {
 	letters += spd;

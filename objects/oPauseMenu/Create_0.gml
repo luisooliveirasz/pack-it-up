@@ -1,5 +1,8 @@
 oGame.SetMusicMuffledByPause(true);
 
+// O mundo fica congelado até o menu ser destruído (ver CleanUp)
+WorldFreeze();
+
 displayWidth = DISPLAY_WIDTH * 2;
 displayHeight = DISPLAY_HEIGHT * 2;
 

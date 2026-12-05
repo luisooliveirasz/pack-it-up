@@ -1,3 +1,8 @@
+if (IsWorldPaused())
+{
+	exit;
+}
+
 if (!blocked && instance_exists(oPlayer))
 {
 	if (y - 1 == oPlayer.y)

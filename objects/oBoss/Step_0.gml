@@ -1,3 +1,8 @@
+if (IsWorldPaused())
+{
+	exit;
+}
+
 if (flag1)
 {
 	--timer1;

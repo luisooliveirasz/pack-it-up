@@ -1,4 +1,4 @@
-if (!global.gamePaused)
+if (!IsWorldPaused())
 {
 	if (!global.speedrunTimerPaused)
 	{

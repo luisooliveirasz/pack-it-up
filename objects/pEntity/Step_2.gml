@@ -1,3 +1,8 @@
+if (IsWorldPaused())
+{
+	exit;
+}
+
 var speedSign;
 	
 var xCollision = collidable ? instance_place(x + xSpeed, y, pSolid) : noone;

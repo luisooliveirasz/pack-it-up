@@ -1,3 +1,8 @@
+if (IsWorldPaused())
+{
+	exit;
+}
+
 waveValue += waveVelocity;
 waveValue %= 2 * pi;
 

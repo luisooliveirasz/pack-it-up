@@ -1,3 +1,8 @@
+if (IsWorldPaused())
+{
+	exit;
+}
+
 if (!collided)
 {
 	if (instance_exists(oPlayer))

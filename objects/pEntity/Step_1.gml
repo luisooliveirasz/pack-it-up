@@ -1,3 +1,8 @@
+if (IsWorldPaused())
+{
+	exit;
+}
+
 // Scale effect
 var _onGround = place_meeting(x, y + 1, pSolid);
 

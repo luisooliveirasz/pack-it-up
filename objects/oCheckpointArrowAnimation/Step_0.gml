@@ -1,1 +1,6 @@
+if (IsWorldPaused())
+{
+	exit;
+}
+
 JuiceScaleUpdate();
