@@ -38,6 +38,12 @@ gameplayMusicLoopStart = 0;
 gameplayMusic = -1;
 gameplayMusicFade = 1;
 
+// Filtro "abafado" da música da fase. Dois pedidos independentes o controlam (a zona da
+// câmera e o menu de pausa): o filtro fica ligado enquanto qualquer um deles estiver ligado.
+musicMuffled = false;
+musicMuffledByZone = false;
+musicMuffledByPause = false;
+
 // O grupo de música carrega de forma assíncrona; o Step aplica o volume quando ele ficar pronto
 musicGroupLoaded = false;
 
@@ -75,6 +81,10 @@ StartGameplayMusic = function()
 	gameplayMusicAsset = oLevelController.music;
 	gameplayMusicLoopStart = oLevelController.musicLoopStart;
 	gameplayMusicFade = 1;
+	// A música sempre começa sem filtro; a câmera liga de novo ao entrar numa zona abafada
+	musicMuffled = false;
+	musicMuffledByZone = false;
+	musicMuffledByPause = false;
 
 	PlayGameplayMusic(false, -1);
 }
@@ -82,7 +92,8 @@ StartGameplayMusic = function()
 // Troca a instância tocando, preservando a posição da faixa
 SwapGameplayMusic = function(_filtered)
 {
-	if (gameplayMusicAsset == -1)
+	// Sem música tocando (parada pelo final ou pela saída), não há o que trocar
+	if (gameplayMusicAsset == -1 || !audio_is_playing(gameplayMusic))
 	{
 		return;
 	}
@@ -97,14 +108,29 @@ SwapGameplayMusic = function(_filtered)
 	PlayGameplayMusic(_filtered, position);
 }
 
-ApplyMusicLowPass = function()
+UpdateMusicMuffle = function()
 {
-	SwapGameplayMusic(true);
+	var wanted = musicMuffledByZone || musicMuffledByPause;
+
+	if (wanted == musicMuffled)
+	{
+		return;
+	}
+
+	musicMuffled = wanted;
+	SwapGameplayMusic(wanted);
 }
 
-RemoveMusicLowPass = function()
+SetMusicMuffledByZone = function(_muffled)
 {
-	SwapGameplayMusic(false);
+	musicMuffledByZone = _muffled;
+	UpdateMusicMuffle();
+}
+
+SetMusicMuffledByPause = function(_muffled)
+{
+	musicMuffledByPause = _muffled;
+	UpdateMusicMuffle();
 }
 
 // Fade da música da fase (1 = normal, 0 = parada). Atua só na instância tocando,

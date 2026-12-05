@@ -5,20 +5,7 @@ if (instance_exists(target))
 		var newZone = instance_place(x, y, oCameraZone);
 		if (instance_exists(newZone) && newZone != other.zone && global.initialCutsceneFinished)
 		{
-			if (newZone.muffleMusic)
-			{
-				with (oGame)
-				{
-					ApplyMusicLowPass();
-				}
-			}
-			else
-			{
-				with (oGame)
-				{
-					RemoveMusicLowPass();
-				}
-			}
+			oGame.SetMusicMuffledByZone(newZone.muffleMusic);
 		}
 		// Fora de todas as zonas, a câmera mantém a última zona válida
 		if (instance_exists(newZone))

@@ -2,7 +2,5 @@ if (pauseBackground != -1)
 {
 	sprite_delete(pauseBackground);
 }
-with (oGame)
-{
-	RemoveMusicLowPass();
-}
+// Volta ao filtro que a zona da câmera pede, e não a sempre sem filtro
+with (oGame) { SetMusicMuffledByPause(false); }

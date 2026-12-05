@@ -1,7 +1,4 @@
-with (oGame)
-{
-	ApplyMusicLowPass();
-}
+oGame.SetMusicMuffledByPause(true);
 
 displayWidth = DISPLAY_WIDTH * 2;
 displayHeight = DISPLAY_HEIGHT * 2;
