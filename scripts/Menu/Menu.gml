@@ -38,7 +38,6 @@ function Menu() constructor
 	pages = array_create(0);
 	pageIndex = 0;
 	
-	checkMouseMovementOnPageChanging = true;
 	
 	static Update = function()
 	{
@@ -265,7 +264,7 @@ function Menu() constructor
 		
 		static DrawTextOutline = function(_x, _y, _text, _color, _alpha)
 		{
-			var directions =
+			static directions =
 			[
 				[-1,  0],
 				[ 0, -1],
@@ -288,7 +287,7 @@ function Menu() constructor
 			draw_set_color(c_white);
 			draw_set_alpha(1);
 		}
-		
+
 		static AddElement = function(_newElement)
 		{
 			_newElement.index = array_length(elements);
@@ -305,6 +304,8 @@ function Menu() constructor
 			value = _value;
 			// Opcional: função que lê o valor atual de um estado que pode mudar fora do menu
 			ReadValue = undefined;
+			// Som tocado ao ativar o elemento (botões)
+			confirmSound = sfx_ui_confirm;
 
 			if (_type == MENU_ELEMENT_TYPE.LIST)
 			{
@@ -395,15 +396,14 @@ function Menu() constructor
 					if (global.__menuInput.left)
 					{
 						ExecuteButtonCallback(0);
-							audio_play_sound(sfx_ui_confirm, 0, false);
-
+						audio_play_sound(sfx_ui_confirm, 0, false);
 					}
 					if (global.__menuInput.right)
 					{
 						ExecuteButtonCallback(1);
-							audio_play_sound(sfx_ui_confirm, 0, false);
+						audio_play_sound(sfx_ui_confirm, 0, false);
 					}
-					
+
 					array_foreach(buttons, function(_value, _index)
 					{
 						_value.selected = true;
@@ -419,44 +419,25 @@ function Menu() constructor
 				{
 					if (global.__menuInput.enter)
 					{
-						checkMouseMovementOnPageChanging = false;
-						if (label == "Start")
-						{
-							audio_play_sound(sfx_ui_start, 0, false);					
-						}
-						else if (label == "Back")
-						{
-							audio_play_sound(sfx_ui_back, 0, false);
-						}
-						else
-						{
-							audio_play_sound(sfx_ui_confirm, 0, false);
-						}
-						Callback();
+						Activate();
 					}
 					if (global.__menuInput.action)
 					{
 						if (device_mouse_x_to_gui(0) >= bbox.left && device_mouse_y_to_gui(0) >= bbox.top && device_mouse_x_to_gui(0) <= bbox.right && device_mouse_y_to_gui(0) <= bbox.bottom)
 						{
-							if (label == "Start")
-						{
-							audio_play_sound(sfx_ui_start, 0, false);					
-						}
-						else if (label == "Back")
-						{
-							audio_play_sound(sfx_ui_back, 0, false);
-						}
-						else
-						{
-							audio_play_sound(sfx_ui_confirm, 0, false);
-						}
-							checkMouseMovementOnPageChanging = true;
-							Callback();
+							Activate();
 						}
 					}
 				}
 			}
-			
+
+			// Ativação de um botão (Enter ou clique): toca o som do elemento e chama o callback
+			static Activate = function()
+			{
+				audio_play_sound(confirmSound, 0, false);
+				Callback();
+			}
+
 			static ExecuteButtonCallback = function(_index)
 			{
 				buttonCallbacks[_index]();
@@ -546,7 +527,6 @@ function Menu() constructor
 						right: x + (width - xOffset),
 						bottom: y + (height - yOffset)
 					}
-					delete spriteData;
 				}
 				
 				static SetPosition = function(_x, _y)
@@ -716,6 +696,60 @@ function MenuElementSetValueReader(_element, _readValue)
 	_element.ReadValue = _readValue;
 }
 
+// Som tocado ao ativar um botão (padrão: sfx_ui_confirm)
+function MenuElementSetSound(_element, _sound)
+{
+	_element.confirmSound = _sound;
+}
+
+/// Adiciona as páginas de opções, iguais no menu principal e no menu de pausa:
+/// página 1 (Audio, Fullscreen, Back) e página 2 (volumes, Back).
+/// O botão "Options" da página 0 deve chamar MenuChangePage(menu, 1).
+function MenuAddOptionsPages(_menu)
+{
+	// Callbacks não enxergam variáveis locais: o menu vai como o self deles
+	var context = { menu: _menu };
+
+	MenuAddElement(_menu, 1, "Audio", MENU_ELEMENT_TYPE.BUTTON, method(context, function()
+	{
+		MenuChangePage(menu, 2);
+	}));
+	if (!IS_ON_WEB)
+	{
+		var fullscreenToggle = MenuAddElement(_menu, 1, "Fullscreen", MENU_ELEMENT_TYPE.TOGGLE, function(_value)
+		{
+			GameSetFullscreen(_value)
+		}, window_get_fullscreen());
+		MenuElementSetValueReader(fullscreenToggle, function()
+		{
+			return window_get_fullscreen();
+		});
+	}
+	var backFromOptions = MenuAddElement(_menu, 1, "Back", MENU_ELEMENT_TYPE.BUTTON, method(context, function()
+	{
+		MenuChangePage(menu, 0);
+	}));
+	MenuElementSetSound(backFromOptions, sfx_ui_back);
+
+	MenuAddElement(_menu, 2, "Master", MENU_ELEMENT_TYPE.SLIDER, function(_value)
+	{
+		GameSetVolume("master", _value);
+	}, GameGetVolume("master"));
+	MenuAddElement(_menu, 2, "Music", MENU_ELEMENT_TYPE.SLIDER, function(_value)
+	{
+		GameSetVolume("music", _value);
+	}, GameGetVolume("music"));
+	MenuAddElement(_menu, 2, "SFX", MENU_ELEMENT_TYPE.SLIDER, function(_value)
+	{
+		GameSetVolume("sfx", _value);
+	}, GameGetVolume("sfx"));
+	var backFromAudio = MenuAddElement(_menu, 2, "Back", MENU_ELEMENT_TYPE.BUTTON, method(context, function()
+	{
+		MenuChangePage(menu, 1);
+	}));
+	MenuElementSetSound(backFromAudio, sfx_ui_back);
+}
+
 function MenuUpdate(_menu)
 {
 	_menu.Update();
@@ -743,18 +777,14 @@ function MenuChangePage(_menu, _newPageIndex)
 	with (_menu)
 	{
 		pageIndex = _newPageIndex;
-		var _checkMouseMovementOnPageChanging = checkMouseMovementOnPageChanging;
-		
+
 		with (pages[_newPageIndex])
 		{
-			if (_checkMouseMovementOnPageChanging)
+			elementSelected = -1;
+			CheckMouseMovement(false);
+			if (elementSelected != -1)
 			{
-				elementSelected = -1;
-				CheckMouseMovement(false);
-				if (elementSelected != -1)
-				{
-					elementIndex = elementSelected.index;
-				}
+				elementIndex = elementSelected.index;
 			}
 		}
 	}

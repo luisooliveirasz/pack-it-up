@@ -83,42 +83,7 @@ MenuAddElement(menu, 0, "Exit", MENU_ELEMENT_TYPE.BUTTON, function()
 	game_end();
 });
 
-MenuAddElement(menu, 1, "Audio", MENU_ELEMENT_TYPE.BUTTON, function()
-{
-	MenuChangePage(menu, 2);
-});
-if (!IS_ON_WEB)
-{
-	var fullscreenToggle = MenuAddElement(menu, 1, "Fullscreen", MENU_ELEMENT_TYPE.TOGGLE, function(_value)
-	{
-		GameSetFullscreen(_value)
-	}, window_get_fullscreen());
-	MenuElementSetValueReader(fullscreenToggle, function()
-	{
-		return window_get_fullscreen();
-	});
-}
-MenuAddElement(menu, 1, "Back", MENU_ELEMENT_TYPE.BUTTON, function()
-{
-	MenuChangePage(menu, 0);
-});
-
-MenuAddElement(menu, 2, "Master", MENU_ELEMENT_TYPE.SLIDER, function(_value)
-{
-	GameSetVolume("master", _value);
-}, GameGetVolume("master"));
-MenuAddElement(menu, 2, "Music", MENU_ELEMENT_TYPE.SLIDER, function(_value)
-{
-	GameSetVolume("music", _value);
-}, GameGetVolume("music"));
-MenuAddElement(menu, 2, "SFX", MENU_ELEMENT_TYPE.SLIDER, function(_value)
-{
-	GameSetVolume("sfx", _value);
-}, GameGetVolume("sfx"));
-MenuAddElement(menu, 2, "Back", MENU_ELEMENT_TYPE.BUTTON, function()
-{
-	MenuChangePage(menu, 1);
-});
+MenuAddOptionsPages(menu);
 
 Unpause = function()
 {
