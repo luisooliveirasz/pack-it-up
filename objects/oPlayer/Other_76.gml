@@ -14,7 +14,7 @@ if (stateMachine.state != PLAYER_STATE.FREE)
 	exit;
 }
 
-if ((!global.gamePaused && !instance_exists(oPauseMenu)) && event_data[? "message"] = "footstep")
+if (!IsWorldPaused() && event_data[? "message"] = "footstep")
 {
 	PlayRandomSound(sfx_box_walk_01, sfx_box_walk_02, sfx_box_walk_03);
 	CreateDust(vfx_puff);

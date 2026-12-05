@@ -47,7 +47,7 @@ if (GM_build_type == "run" && keyboard_check_pressed(ord("I")))
 // Debug para adiantar o jogador na fase: só funciona ao rodar o jogo pela IDE
 //   T       -> leva o jogador até o cursor do mouse
 //   Page Up -> leva o jogador ao próximo checkpoint acima e o salva
-if (GM_build_type == "run" && !global.gamePaused && !instance_exists(oPauseMenu)
+if (GM_build_type == "run" && !IsWorldPaused()
 	&& !instance_exists(oTransition) && instance_exists(oPlayer)
 	&& oPlayer.stateMachine.state == PLAYER_STATE.FREE)
 {

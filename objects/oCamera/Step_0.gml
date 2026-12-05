@@ -24,7 +24,7 @@ if (instance_exists(target))
 	}
 }
 
-if (!global.gamePaused && !instance_exists(oPauseMenu))
+if (!IsWorldPaused())
 {
 	x += (xTo - x) / 12;
 	y += (yTo - y) / 12;

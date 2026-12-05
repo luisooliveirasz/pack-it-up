@@ -15,6 +15,13 @@ function RunReset()
 	};
 }
 
+/// Verdadeiro enquanto o jogo está pausado, inclusive no fade do menu de pausa
+/// (o menu só some depois de despausar). Use em todo objeto com lógica de jogo.
+function IsWorldPaused()
+{
+	return global.gamePaused || instance_exists(oPauseMenu);
+}
+
 function GameRestart()
 {
 	global.gamePaused = false;

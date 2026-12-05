@@ -11,7 +11,7 @@ else
 
 onGround = place_meeting(x, y + 1, pSolid);
 
-if (!global.gamePaused && !instance_exists(oPauseMenu))
+if (!IsWorldPaused())
 {
 	stateMachine.Update();
 }

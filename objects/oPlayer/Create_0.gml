@@ -454,7 +454,7 @@ function()
 				--wallSlideDustTimer;
 			}
 			
-			if (!global.gamePaused && !instance_exists(oPauseMenu))
+			if (!IsWorldPaused())
 			{
 				if (!audio_is_playing(sfx_box_wallslide_01))
 				{

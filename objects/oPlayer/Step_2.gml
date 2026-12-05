@@ -1,4 +1,4 @@
-if (global.gamePaused || instance_exists(oPauseMenu))
+if (IsWorldPaused())
 {
 	exit;
 }
