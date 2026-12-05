@@ -2,7 +2,7 @@
 // Pode ser redimensionada no editor de salas.
 if (other.stateMachine.state != PLAYER_STATE.FREE) exit;
 
-audio_stop_sound(oGame.gameplayMusicAsset);
+oGame.StopGameplayMusic();
 // O som de deslizar na parede é em loop e continuaria tocando sem o jogador
 audio_stop_sound(sfx_box_wallslide_01);
 

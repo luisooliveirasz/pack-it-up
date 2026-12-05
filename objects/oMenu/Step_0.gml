@@ -10,7 +10,7 @@ if (started)
 		instance_destroy();
 	}
 	musicIntensity = Approach(musicIntensity, 0, 0.05);
-	audio_sound_gain(menuMusic, musicIntensity * global.gameData.audio.master * global.gameData.audio.music, 0);
+	audio_sound_gain(menuMusic, musicIntensity, 0);
 }
 
 if (oTitle.acValue >= 1)

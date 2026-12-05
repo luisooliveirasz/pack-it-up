@@ -16,6 +16,13 @@
 //	}
 //}
 
+// O grupo de música carrega de forma assíncrona: aplica o volume quando ficar pronto
+if (!musicGroupLoaded && audio_group_is_loaded(audiogroup_music))
+{
+	musicGroupLoaded = true;
+	AudioApplyVolumes();
+}
+
 if (instance_exists(oLevelController) && !instance_exists(oTransition) && global.initialCutsceneFinished && !instance_exists(oPauseMenu))
 {
 	// Game pause

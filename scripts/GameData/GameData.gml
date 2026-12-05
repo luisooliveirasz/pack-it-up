@@ -12,30 +12,18 @@ global.gameData =
 	}
 };
 
+/// Aplica o volume escolhido pelo usuário aos grupos de áudio.
+/// É o único lugar que faz isso; as instâncias de som só têm o próprio fade.
+function AudioApplyVolumes()
+{
+	audio_group_set_gain(audiogroup_music, global.gameData.audio.music * global.gameData.audio.master, 0);
+	audio_group_set_gain(audiogroup_default, global.gameData.audio.sfx * global.gameData.audio.master, 0);
+}
+
 function GameSetVolume(_busName, _volume)
 {
 	global.gameData.audio[$ _busName] = _volume;
-	switch (_busName)
-	{
-		case "music":
-		{
-			audio_group_set_gain(audiogroup_music, global.gameData.audio.music * global.gameData.audio.master, 0);
-		}
-		break;
-		
-		case "sfx":
-		{
-			audio_group_set_gain(audiogroup_default, global.gameData.audio.sfx * global.gameData.audio.master, 0);
-		}
-		break;
-		
-		case "master":
-		{
-			audio_group_set_gain(audiogroup_music, global.gameData.audio.music * global.gameData.audio.master, 0);
-			audio_group_set_gain(audiogroup_default, global.gameData.audio.sfx * global.gameData.audio.master, 0);
-		}
-		break;
-	}
+	AudioApplyVolumes();
 }
 
 function GameGetVolume(_busName)

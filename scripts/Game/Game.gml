@@ -25,8 +25,6 @@ function GameRestart()
 	global.initialCutsceneFinished = false;
 	
 	global.titleAnim = false;
-	
-	audio_sound_gain(oGame.gameplayMusicAsset, global.gameData.audio.master * global.gameData.audio.music, 0);
 }
 
 /// Conclui a fase atual: mostra o resultado e segue para a próxima sala.

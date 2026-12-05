@@ -3,8 +3,7 @@ surface_depth_disable(true);
 surface_resize(application_surface, 960, 540);
 audio_group_load(audiogroup_music);
 //GameSetFullscreen(true);
-audio_group_set_gain(audiogroup_music, global.gameData.audio.music * global.gameData.audio.master, 0);
-audio_group_set_gain(audiogroup_default, global.gameData.audio.sfx * global.gameData.audio.master, 0);
+AudioApplyVolumes();
 
 room_goto(ROOM_START);
 
@@ -32,9 +31,38 @@ lowPassBus.effects[0] = lpEffect;
 
 // Música da fase atual. Fica guardada aqui porque o oGame é persistente e o
 // oLevelController deixa de existir na troca de sala.
+// O volume do usuário fica só no grupo de áudio (AudioApplyVolumes). O ganho da
+// instância é o fade (0 a 1) vezes a mixagem fixa MUSIC_GAMEPLAY_MIX.
 gameplayMusicAsset = -1;
 gameplayMusicLoopStart = 0;
 gameplayMusic = -1;
+gameplayMusicFade = 1;
+
+// O grupo de música carrega de forma assíncrona; o Step aplica o volume quando ele ficar pronto
+musicGroupLoaded = false;
+
+// Toca a música da fase (no emissor com filtro, se pedido) e configura o loop.
+// _position < 0 começa do início.
+PlayGameplayMusic = function(_filtered, _position)
+{
+	if (_filtered)
+	{
+		gameplayMusic = audio_play_sound_on(lowPassEmitter, gameplayMusicAsset, true, 100);
+	}
+	else
+	{
+		gameplayMusic = audio_play_sound(gameplayMusicAsset, 100, true);
+	}
+
+	audio_sound_loop_start(gameplayMusic, gameplayMusicLoopStart);
+	audio_sound_loop_end(gameplayMusic, audio_sound_length(gameplayMusic));
+	audio_sound_loop(gameplayMusic, true);
+	if (_position >= 0)
+	{
+		audio_sound_set_track_position(gameplayMusic, _position);
+	}
+	audio_sound_gain(gameplayMusic, gameplayMusicFade * MUSIC_GAMEPLAY_MIX, 0);
+}
 
 StartGameplayMusic = function()
 {
@@ -46,56 +74,63 @@ StartGameplayMusic = function()
 
 	gameplayMusicAsset = oLevelController.music;
 	gameplayMusicLoopStart = oLevelController.musicLoopStart;
+	gameplayMusicFade = 1;
 
-	gameplayMusic = audio_play_sound(gameplayMusicAsset, true, 100);
-	audio_sound_loop_start(gameplayMusic, gameplayMusicLoopStart);
-	audio_sound_loop_end(gameplayMusic, audio_sound_length(gameplayMusic));
-	audio_sound_loop(gameplayMusic, true);
-	audio_sound_gain(gameplayMusic, global.gameData.audio.master * global.gameData.audio.music, 0);
+	PlayGameplayMusic(false, -1);
+}
+
+// Troca a instância tocando, preservando a posição da faixa
+SwapGameplayMusic = function(_filtered)
+{
+	if (gameplayMusicAsset == -1)
+	{
+		return;
+	}
+
+	var position = audio_sound_get_track_position(gameplayMusic);
+
+	if (audio_is_playing(gameplayMusic))
+	{
+		audio_stop_sound(gameplayMusic);
+	}
+
+	PlayGameplayMusic(_filtered, position);
 }
 
 ApplyMusicLowPass = function()
 {
-	if (gameplayMusicAsset == -1)
-	{
-		return;
-	}
-
-	var position = audio_sound_get_track_position(gameplayMusic);
-
-	if (audio_is_playing(gameplayMusic))
-	{
-		audio_stop_sound(gameplayMusic);
-	}
-
-	gameplayMusic = audio_play_sound_on(oGame.lowPassEmitter, gameplayMusicAsset, true, 100);
-	audio_sound_loop_start(gameplayMusic, gameplayMusicLoopStart);
-	audio_sound_loop_end(gameplayMusic, audio_sound_length(gameplayMusic));
-	audio_sound_loop(gameplayMusic, true);
-	audio_sound_set_track_position(gameplayMusic, position);
-	audio_sound_gain(gameplayMusic, global.gameData.audio.master * global.gameData.audio.music, 0);
+	SwapGameplayMusic(true);
 }
 
 RemoveMusicLowPass = function()
 {
-	if (gameplayMusicAsset == -1)
+	SwapGameplayMusic(false);
+}
+
+// Fade da música da fase (1 = normal, 0 = parada). Atua só na instância tocando,
+// sem alterar o ganho do asset.
+SetGameplayMusicFade = function(_fade)
+{
+	gameplayMusicFade = _fade;
+
+	if (_fade <= 0)
 	{
+		StopGameplayMusic();
 		return;
 	}
 
-	var position = audio_sound_get_track_position(gameplayMusic);
-
 	if (audio_is_playing(gameplayMusic))
 	{
-		audio_stop_sound(gameplayMusic);
+		audio_sound_gain(gameplayMusic, _fade * MUSIC_GAMEPLAY_MIX, 0);
 	}
+}
 
-	gameplayMusic = audio_play_sound(gameplayMusicAsset, true, 100);
-	audio_sound_loop_start(gameplayMusic, gameplayMusicLoopStart);
-	audio_sound_loop_end(gameplayMusic, audio_sound_length(gameplayMusic));
-	audio_sound_loop(gameplayMusic, true);
-	audio_sound_set_track_position(gameplayMusic, position);
-	audio_sound_gain(gameplayMusic, global.gameData.audio.master * global.gameData.audio.music, 0);
+StopGameplayMusic = function()
+{
+	if (gameplayMusicAsset != -1)
+	{
+		audio_stop_sound(gameplayMusicAsset);
+	}
 }
 
 // Debug (só vale ao rodar pela IDE): jogador imortal. Alterna com a tecla I.
