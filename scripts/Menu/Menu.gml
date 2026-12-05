@@ -37,6 +37,7 @@ function Menu() constructor
 	
 	pages = array_create(0);
 	pageIndex = 0;
+	layoutDirty = true;
 	
 	
 	static Update = function()
@@ -50,13 +51,21 @@ function Menu() constructor
 			action = input_check_pressed("action");
 			enter = input_check_pressed("enter");
 		}
+		if (layoutDirty)
+		{
+			Layout();
+		}
 		pages[pageIndex].Update();
 	}
 	
 	static Draw = function()
 	{
+		if (layoutDirty)
+		{
+			Layout();
+		}
 		draw_set_font(global.__menuFont);
-		pages[pageIndex].Draw(x, y, elementsGapY, pagesElementLabelX[pageIndex], pagesElementInputX[pageIndex], elementsButtonGapX, alpha);
+		pages[pageIndex].Draw(x, alpha);
 		draw_set_font(-1);
 	}
 	
@@ -65,25 +74,58 @@ function Menu() constructor
 		array_push(pages, new Page());
 	}
 	
-	static CalculateElementBbox = function(_pageIndex, _element)
+	static InvalidateLayout = function()
 	{
-		draw_set_font(global.__menuFont);
-			
-		var _x, _y, _left, _top, _right, _bottom;
-		var elementHeight = string_height(" ");
-		var elementLabelWidth = string_width(_element.label);
-		var isButton = _element.type == MENU_ELEMENT_TYPE.BUTTON;
+		layoutDirty = true;
+	}
+	
+	// Calcula num só lugar a posição de cada elemento, a área clicável (bbox) dele e a posição
+	// dos botões de seta. O Draw só desenha: o layout é refeito quando algo que o afeta muda
+	// (posição, fonte, espaçamentos, elementos).
+	static Layout = function()
+	{
+		if (!is_array(pagesElementLabelX) || !is_array(pagesElementInputX))
+		{
+			return;
+		}
 		
-		_x = x - pagesElementLabelX[_pageIndex];
-		_y = y + (elementsGapY * _element.index);
-		_left = !isButton ? _x : x - (elementLabelWidth * 0.5);
-		_top = _y;
-		_right = !isButton ? x + pagesElementInputX[_pageIndex] + (_element.maxInputWidth * 0.5) + elementsButtonGapX + (sprite_get_width(menu_icons_22x22_2) * 0.5) : x + (elementLabelWidth * 0.5);
-		_bottom = _y + elementHeight;
+		draw_set_font(global.__menuFont);
+		var rowHeight = string_height(" ");
+		var arrowWidth = sprite_get_width(menu_icons_22x22_2);
+		
+		for (var p = 0; p < array_length(pages); ++p)
+		{
+			var labelX = x - pagesElementLabelX[p];
+			var inputX = x + pagesElementInputX[p];
+			var pageElements = pages[p].elements;
 			
-		_element.bbox = {left: _left, top: _top, right: _right, bottom: _bottom};
-			
+			for (var i = 0; i < array_length(pageElements); ++i)
+			{
+				var element = pageElements[i];
+				var rowY = y + (elementsGapY * element.index);
+				
+				element.labelX = labelX;
+				element.inputX = inputX;
+				element.rowY = rowY;
+				element.rowHeight = rowHeight;
+				
+				if (element.type == MENU_ELEMENT_TYPE.BUTTON)
+				{
+					var labelWidth = string_width(element.label);
+					element.bbox = {left: x - (labelWidth * 0.5), top: rowY, right: x + (labelWidth * 0.5), bottom: rowY + rowHeight};
+				}
+				else
+				{
+					var inputHalfWidth = element.maxInputWidth * 0.5;
+					element.bbox = {left: labelX, top: rowY, right: inputX + inputHalfWidth + elementsButtonGapX + (arrowWidth * 0.5), bottom: rowY + rowHeight};
+					element.buttons[0].SetPosition(inputX - inputHalfWidth - elementsButtonGapX, rowY + (rowHeight * 0.5));
+					element.buttons[1].SetPosition(inputX + inputHalfWidth + elementsButtonGapX, rowY + (rowHeight * 0.5));
+				}
+			}
+		}
+		
 		draw_set_font(-1);
+		layoutDirty = false;
 	}
 	
 	static PageExists = function(_pageIndex)
@@ -97,6 +139,8 @@ function Menu() constructor
 		elementsNumber = 0;
 		elementSelected = -1;
 		elementIndex = -1;
+		// Verdadeiro quando a seleção atual veio do mouse (e não do teclado)
+		selectedByMouse = false;
 	
 		static Update = function()
 		{
@@ -104,6 +148,7 @@ function Menu() constructor
 			if (inputYDelta != 0)
 			{
 				elementIndex += inputYDelta;
+				selectedByMouse = false;
 				if (elementIndex < 0)
 				{
 					elementIndex = elementsNumber - 1;
@@ -137,7 +182,7 @@ function Menu() constructor
 			}
 		}
 		
-		static CheckMouseMovement = function(_checkMovement = true)
+		static CheckMouseMovement = function(_checkMovement = true, _clearIfNone = false)
 		{
 			if (_checkMovement && !input_mouse_moved())
 			{
@@ -155,6 +200,7 @@ function Menu() constructor
 					{
 						audio_play_sound(sfx_ui_hover, 0, false);
 						elementSelected = elements[i];
+						selectedByMouse = true;
 						elementIndex = elementSelected.index;
 						if (elements[elementIndex].type == MENU_ELEMENT_TYPE.BUTTON)
 						{
@@ -168,10 +214,13 @@ function Menu() constructor
 					}
 					++i;
 				}
-				if (noButtonSelected)
+				if (noButtonSelected && (selectedByMouse || _clearIfNone))
 				{
+					// Só desmarca se a seleção veio do mouse (ou ao trocar de página):
+					// mexer o mouse fora dos itens não apaga a seleção feita pelo teclado
 					elementSelected = -1;
 					elementIndex = -1;
+					selectedByMouse = false;
 				}
 			}
 			else
@@ -185,7 +234,7 @@ function Menu() constructor
 			}
 		}
 		
-		static Draw = function(_x, _y, _elementsGapY, _pageElementLabelX, _pageElementInputX, _elementsButtonGapX, _alpha)
+		static Draw = function(_x, _alpha)
 		{
 			var i = 0;
 			var worldMatrix = matrix_get(matrix_world);
@@ -195,10 +244,6 @@ function Menu() constructor
 				var _elementIndex = elementIndex;
 				with (value)
 				{
-					var elementHeight = string_height(" ");
-					var labelX = _x - _pageElementLabelX;
-					var inputX = _x + _pageElementInputX;
-					var elementY = _y + (_elementsGapY * i);
 					var elementSelected = _elementIndex == i;
 					with (global.__menuColors)
 					{
@@ -207,7 +252,7 @@ function Menu() constructor
 					
 					// Matrix transformation
 					var matrixX = _x;
-					var matrixY = elementY + (elementHeight * 0.5);
+					var matrixY = rowY + (rowHeight * 0.5);
 					var elementMatrix = matrix_multiply(worldMatrix, matrix_build(-matrixX, -matrixY, 0, 0, 0, 0, 1, 1, 1));
 					elementMatrix = matrix_multiply(elementMatrix, matrix_build(matrixX, matrixY, 0, 0, 0, 0, xScale, yScale, 1));
 					matrix_set(matrix_world, elementMatrix);
@@ -217,25 +262,23 @@ function Menu() constructor
 						var input = GetInput();
 						
 						draw_set_color(elementColor);
-						other.DrawTextOutline(labelX, elementY, label, elementColor, _alpha);
+						other.DrawTextOutline(labelX, rowY, label, elementColor, _alpha);
 						draw_set_color(c_white);
 						
-						matrixX = _x + _pageElementInputX;
+						matrixX = inputX;
 						var oldMatrix = elementMatrix;
 						elementMatrix = matrix_multiply(elementMatrix, matrix_build(-matrixX, -matrixY, 0, 0, 0, 0, 1, 1, 1));
 						elementMatrix = matrix_multiply(elementMatrix, matrix_build(matrixX, matrixY, 0, 0, 0, 0, inputScale.xScale, inputScale.yScale, 1));
 						matrix_set(matrix_world, elementMatrix);
 						
 						draw_set_halign(fa_center);
-						other.DrawTextOutline(inputX, elementY, input, elementColor, _alpha);
+						other.DrawTextOutline(inputX, rowY, input, elementColor, _alpha);
 						draw_set_halign(fa_left);
 						
 						matrix_set(matrix_world, oldMatrix);
 						
 						draw_set_color(c_white);
 						
-						buttons[0].SetPosition(inputX - (maxInputWidth * 0.5) - _elementsButtonGapX, elementY + (elementHeight * 0.5));
-						buttons[1].SetPosition(inputX + (maxInputWidth * 0.5) + _elementsButtonGapX, elementY + (elementHeight * 0.5));
 						var j = 0;
 						repeat (array_length(buttons))
 						{
@@ -246,12 +289,12 @@ function Menu() constructor
 					else
 					{
 						draw_set_halign(fa_center);
-						other.DrawTextOutline(_x, elementY, label, elementColor, _alpha);
+						other.DrawTextOutline(_x, rowY, label, elementColor, _alpha);
 						draw_set_halign(fa_left);
 						
 						if (elementSelected)
 						{
-							draw_sprite(menu_icons_22x22, 0, _x - (string_width(label) * 0.5) - 10, elementY + (string_height(label) * 0.5));
+							draw_sprite(menu_icons_22x22, 0, _x - (string_width(label) * 0.5) - 10, rowY + (string_height(label) * 0.5));
 						}
 					}
 					
@@ -306,6 +349,12 @@ function Menu() constructor
 			ReadValue = undefined;
 			// Som tocado ao ativar o elemento (botões)
 			confirmSound = sfx_ui_confirm;
+			// Preenchidos por Menu.Layout
+			labelX = 0;
+			inputX = 0;
+			rowY = 0;
+			rowHeight = 0;
+			bbox = {left: 0, top: 0, right: 0, bottom: 0};
 
 			if (_type == MENU_ELEMENT_TYPE.LIST)
 			{
@@ -557,6 +606,7 @@ function MenuSetPosition(_menu, _x, _y)
 	{
 		x = _x;
 		y = _y;
+		layoutDirty = true;
 	}
 }
 
@@ -565,6 +615,7 @@ function MenuSetFont(_menu, _font)
 	with (_menu)
 	{
 		global.__menuFont = _font;
+		layoutDirty = true;
 	}
 }
 
@@ -591,6 +642,7 @@ function MenuSetElementsGapY(_menu, _elementsGapY)
 	with (_menu)
 	{
 		elementsGapY = _elementsGapY;
+		layoutDirty = true;
 	}
 }
 
@@ -599,6 +651,7 @@ function MenuSetPagesElementLabelX(_menu, _pageElementLabelX)
 	with (_menu)
 	{
 		pagesElementLabelX = _pageElementLabelX;
+		layoutDirty = true;
 	}
 }
 
@@ -607,6 +660,7 @@ function MenuSetPagesElementInputX(_menu, _pagesElementInputX)
 	with (_menu)
 	{
 		pagesElementInputX = _pagesElementInputX;
+		layoutDirty = true;
 	}
 }
 
@@ -615,6 +669,7 @@ function MenuSetElementsButtonGapX(_menu, _elementsButtonGapX)
 	with (_menu)
 	{
 		elementsButtonGapX = _elementsButtonGapX;
+		layoutDirty = true;
 	}
 }
 
@@ -686,7 +741,7 @@ function MenuAddElement(_menu, _pageIndex, _label, _type, _callback, _value = un
 				element.buttonCallbacks[1] = button2Callback;
 			}
 		}
-		CalculateElementBbox(_pageIndex, element);
+		layoutDirty = true;
 	}
 	return element;
 }
@@ -777,11 +832,15 @@ function MenuChangePage(_menu, _newPageIndex)
 	with (_menu)
 	{
 		pageIndex = _newPageIndex;
+		if (layoutDirty)
+		{
+			Layout();
+		}
 
 		with (pages[_newPageIndex])
 		{
 			elementSelected = -1;
-			CheckMouseMovement(false);
+			CheckMouseMovement(false, true);
 			if (elementSelected != -1)
 			{
 				elementIndex = elementSelected.index;
