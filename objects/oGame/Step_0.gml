@@ -31,7 +31,8 @@ if (instance_exists(oLevelController) && !instance_exists(oTransition) && global
 		if (!global.gamePaused)
 		{
 			global.gamePaused = true;
-			instance_create_depth(0, 0, 0, oPauseMenu);
+			// Depth abaixo do dos balões de fala (-9999), para o filtro escuro cobrir tudo
+			instance_create_depth(0, 0, -10000, oPauseMenu);
 		}
 	}
 }
